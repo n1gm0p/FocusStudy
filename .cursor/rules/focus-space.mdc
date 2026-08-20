@@ -1,0 +1,77 @@
+---
+description: Focus Space product, UI, UX, code, and architecture standards
+alwaysApply: true
+---
+
+# Focus Space
+
+## Product principle
+
+Focus Space is a **quiet productivity app**, not a social network built for engagement.
+
+## Rule 60
+
+> Can I remove something without making the screen worse? If yes — remove it.
+
+Prefer subtraction over addition. Every element must earn its place.
+
+## UI
+
+- Minimalist, visually close to Apple/iOS
+- Generous whitespace
+- Soft border radius
+- Subtle shadows
+- Calm typography
+- Minimal borders and color
+- No visually noisy dashboard cards
+- No gradients unless functionally required
+- No glassmorphism for decoration
+- No oversized headings
+- No unnecessary animations
+
+## UX
+
+- One primary action per screen
+- Interface must be self-explanatory — no instruction manual
+- Mobile-first
+- Keyboard accessible
+- Respect `prefers-reduced-motion`
+
+## Code
+
+- TypeScript strict
+- Avoid `any` unless absolutely necessary
+- Server Components by default; Client Components only when required
+- Keep business logic out of UI components
+- Server Actions for mutations
+- Validate with Zod
+- Check authorization on the server
+- Never trust client-supplied data
+- Small, reusable components
+- Do not introduce abstractions without a clear need
+
+## Architecture
+
+```
+UI → actions → domain logic → Prisma
+```
+
+Do not mix database logic with React components.
+
+- `src/components/` — presentation only
+- `src/features/<domain>/actions.ts` — server mutations (validate → authorize → repository)
+- `src/features/<domain>/repository.ts` — Prisma access
+- `src/features/<domain>/schema.ts` — Zod contracts
+
+## MVP scope
+
+Implement **P0 only**. Do not build P1/P2/P3 unless there is a separate, explicit task.
+
+## After every change
+
+Verify:
+
+- `npm run build` (or `pnpm build`)
+- TypeScript (`npm run typecheck`)
+- Lint (`npm run lint`)
+- No console errors in the browser
